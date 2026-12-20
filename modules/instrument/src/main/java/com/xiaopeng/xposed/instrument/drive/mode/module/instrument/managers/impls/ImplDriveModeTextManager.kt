@@ -20,10 +20,12 @@ import com.xiaopeng.xposed.instrument.drive.mode.module.instrument.managers.IDri
 
 class ImplDriveModeTextManager : IDriveModeTextManager {
 
+    private val mLogger: org.slf4j.Logger = org.slf4j.LoggerFactory.getLogger(this.javaClass.simpleName)
+
     override fun translate(text: CharSequence): CharSequence? {
-        return when (text.toString().trim()) {
+        val value = when (text.toString().trim()) {
             "NORMAL", "STANDARD" -> "标准"
-            "ECO"                -> "经济"
+            "ECO", "ECONOMIC"    -> "经济"
             "SPORT"              -> "运动"
             "SPORT+"             -> "运动+"
             "COMFORT"            -> "舒适"
@@ -31,12 +33,16 @@ class ImplDriveModeTextManager : IDriveModeTextManager {
             "OFFROAD"            -> "越野"
             "BOOST"              -> "超增压"
             "TUNING", "GEEK"     -> "极客"
-            "XPEDAL"             -> "单踏板"
+            "X-PEDAL"            -> "单踏板"
             "SNOW"               -> "雪地"
             "MUD"                -> "泥地"
             "SAND"               -> "沙地"
             else                 -> null
         }
+        if (value == null) {
+            mLogger.info("ImplDriveModeTextManager:translate value={} text={}", value, text)
+        }
+        return value
     }
 
 }
